@@ -1,0 +1,13 @@
+[workspace]
+name = "potentials-schema"
+channels = ["conda-forge"]
+platforms = ["linux-64", "linux-aarch64", "osx-arm64"]
+
+# capnproto parses the schema as CI does; python is the supported
+# interpreter for the potentials_schema package.
+[dependencies]
+capnproto = "*"
+python = ">=3.9"
+
+[tasks]
+validate = "capnp compile -o- Potentials.capnp > /dev/null"

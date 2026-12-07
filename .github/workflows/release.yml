@@ -4,16 +4,19 @@ on:
   push:
     tags: ["v*"]
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Install capnproto
         run: sudo apt-get update && sudo apt-get install -y capnproto
       - name: Parse schema
         run: capnp compile -o- Potentials.capnp > /dev/null
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
       - name: Build sdist and wheel
@@ -31,7 +34,7 @@ jobs:
           mkdir cmake-probe && cd cmake-probe
           printf 'cmake_minimum_required(VERSION 3.24)\nproject(p NONE)\nfind_package(potentials-schema CONFIG REQUIRED)\nmessage(STATUS "schema: ${POTENTIALS_SCHEMA_FILE}")\nif(NOT EXISTS "${POTENTIALS_SCHEMA_FILE}")\n  message(FATAL_ERROR "missing")\nendif()\n' > CMakeLists.txt
           cmake -S . -B build -DCMAKE_PREFIX_PATH="$(potentials-schema --cmake-prefix-path)"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e82b4886f43607fa02 # v4
         with:
           name: dist
           path: dist/
@@ -43,12 +46,12 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: dist
           path: dist/
       - name: Publish to PyPI (OIDC trusted publishing)
-        uses: pypa/gh-action-pypi-publish@release/v1
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
 
   github-release:
     needs: build
@@ -56,8 +59,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: dist
           path: dist/

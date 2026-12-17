@@ -1,9 +1,15 @@
 # potentials-schema
 
-Canonical Cap'n Proto contract for OmniPotentRPC potential evaluations.
-`Potentials.capnp` is the single source of truth consumed by
+> **Deprecated.** OmniPotentRPC/potentials-schema is superseded by
+> [OmniPotentRPC/rgconf](https://github.com/OmniPotentRPC/rgconf)
+> (`crates/rgconf-core/schema/potential.capnp` and `common.capnp`, v0.4.0
+> and later). `Potentials.capnp` stays in this repository for historical
+> pinned consumers. New schema work belongs in rgconf.
+
+Historical Cap'n Proto contract for OmniPotentRPC potential evaluations.
+`Potentials.capnp` was the shared file consumed by
 [rgpot](../rgpot) (the eOn-facing touchpoint), [nwchemc](../nwchemc), and
-[cpmdc](../cpmdc). Per-repo copies of this file are drift bugs.
+[cpmdc](../cpmdc). Those projects now vendor the rgconf schema.
 
 ## Layout
 

@@ -4,6 +4,14 @@ This repository tags releases `vX.Y.Z`. GitHub release notes are generated from
 the tag. This file records the schema changes in the unreleased version named
 by `meson.build` and `pyproject.toml`.
 
+## Deprecated
+
+`OmniPotentRPC/potentials-schema` is superseded by `OmniPotentRPC/rgconf`
+(`crates/rgconf-core/schema/potential.capnp` and `common.capnp`, v0.4.0 and
+later). `Potentials.capnp` stays in this repository for historical pinned
+consumers. New schema work belongs in rgconf. This entry does not change
+any ordinal in `Potentials.capnp`.
+
 ## Unreleased (1.16.0)
 
 - Add `CP2KParams` and the CP2K arms `PotentialSpec.cp2k` @6 and

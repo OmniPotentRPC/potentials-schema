@@ -6,6 +6,11 @@ by `meson.build` and `pyproject.toml`.
 
 ## Unreleased (1.16.0)
 
+- Add `CP2KParams` and the CP2K arms `PotentialSpec.cp2k` @6 and
+  `PotentialConfig.cp2k` @17. Typed fields render a default Quickstep deck;
+  `inputTemplate` carries a verbatim deck with `@RGPOT_COORD@` and
+  `@RGPOT_CELL@` tokens. No existing ordinal changes. The file id stays
+  `@0xbd1f89fa17369103`.
 - Append `CPMDSystemSection.hasCharge` @91, `CPMDParams.hasCharge` @13 and
   `CommonMethodSpec.hasCharge` @12 (`Bool`, default false) so backends can
   distinguish an explicit zero charge from an unset charge. No existing

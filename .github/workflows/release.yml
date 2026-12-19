@@ -34,7 +34,7 @@ jobs:
           mkdir cmake-probe && cd cmake-probe
           printf 'cmake_minimum_required(VERSION 3.24)\nproject(p NONE)\nfind_package(potentials-schema CONFIG REQUIRED)\nmessage(STATUS "schema: ${POTENTIALS_SCHEMA_FILE}")\nif(NOT EXISTS "${POTENTIALS_SCHEMA_FILE}")\n  message(FATAL_ERROR "missing")\nendif()\n' > CMakeLists.txt
           cmake -S . -B build -DCMAKE_PREFIX_PATH="$(potentials-schema --cmake-prefix-path)"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e82b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: dist
           path: dist/

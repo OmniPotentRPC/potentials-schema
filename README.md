@@ -2,14 +2,16 @@
 
 > **Deprecated.** OmniPotentRPC/potentials-schema is superseded by
 > [OmniPotentRPC/rgconf](https://github.com/OmniPotentRPC/rgconf)
-> (`crates/rgconf-core/schema/potential.capnp` and `common.capnp`, v0.4.0
-> and later). `Potentials.capnp` stays in this repository for historical
-> pinned consumers. New schema work belongs in rgconf.
+> (v0.6.0, [rgconf.rgoswami.me](https://rgconf.rgoswami.me),
+> `crates/rgconf-core/schema/potential.capnp` and `common.capnp`).
+> `Potentials.capnp` stays in this repository as a frozen historical pin.
+> New schema work belongs in rgconf.
 
 Historical Cap'n Proto contract for OmniPotentRPC potential evaluations.
 `Potentials.capnp` was the shared file consumed by
-[rgpot](../rgpot) (the eOn-facing touchpoint), [nwchemc](../nwchemc), and
-[cpmdc](../cpmdc). Those projects now vendor the rgconf schema.
+[rgpot](https://github.com/OmniPotentRPC/rgpot) (the eOn-facing touchpoint),
+[nwchemc](https://github.com/OmniPotentRPC/nwchemc), and
+[cpmdc](https://github.com/OmniPotentRPC/cpmdc). Those projects now consume the rgconf schema.
 
 ## Layout
 
@@ -45,8 +47,10 @@ set a backend shim must export to be plug-compatible with rgpot's loader.
 - New backends claim the next free `PotentialConfig` union ordinal
   without reusing an existing ordinal.
 - The file ID `@0xbd1f89fa17369103` never changes.
-- Every change lands here first; consumers vendor or pin this repo and their
-  CI must fail when their copy diverges.
+- This file is frozen. New fields land in
+  [OmniPotentRPC/rgconf](https://github.com/OmniPotentRPC/rgconf)
+  `potential.capnp` ([rgconf.rgoswami.me](https://rgconf.rgoswami.me)).
+  Historical consumers that vendor this file must fail CI when their copy diverges.
 
 ## Validation
 
@@ -67,11 +71,16 @@ capnp compile -o- Potentials.capnp > /dev/null
   `pkg-config --variable=schemafile potentials-schema` locates the contract;
   with `CMAKE_PREFIX_PATH` extended, `find_package(potentials-schema CONFIG)`
   sets `POTENTIALS_SCHEMA_FILE`/`POTENTIALS_SCHEMA_DIR`.
-- **meson**: wrap-file pinned to a release tarball; the subproject exposes
-  `Potentials.capnp` at its root. From a wheel:
-  `run_command('potentials-schema', '--schema-path')`.
-- **CMake**: `FetchContent_Declare` on the release tarball URL, or the wheel's
-  `find_package` config above.
+- **meson**: wrap [OmniPotentRPC/rgconf](https://github.com/OmniPotentRPC/rgconf)
+  v0.6.0 ([rgconf.rgoswami.me](https://rgconf.rgoswami.me)) with
+  `-Dschema_only=true`; `dependency('rgconf-schema')` exposes
+  `potential_schema` and `common_schema` under `crates/rgconf-core/schema/`.
+  A historical subproject of this repo still exposes
+  `subproject('potentials-schema').get_variable('potentials_capnp_file')`.
+  From a historical wheel: `run_command('potentials-schema', '--schema-path')`.
+- **CMake**: historical pins use `FetchContent_Declare` on a release tarball
+  of this repo, or the wheel's `find_package` config above. New builds use
+  rgconf v0.6.0.
 
 Releases are tagged `vX.Y.Z`; wheels publish to PyPI via OIDC trusted
 publishing and artifacts attach to the GitHub release.

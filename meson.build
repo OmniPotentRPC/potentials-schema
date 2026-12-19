@@ -5,7 +5,11 @@ project(
   license: 'MIT',
 )
 
-# Consumers: subproject('potentials-schema').get_variable('potentials_capnp_file')
+# Deprecated. New consumers: OmniPotentRPC/rgconf v0.6.0
+# (https://rgconf.rgoswami.me), -Dschema_only=true,
+# dependency('rgconf-schema').get_variable('potential_schema')
+# (crates/rgconf-core/schema/potential.capnp).
+# Historical: subproject('potentials-schema').get_variable('potentials_capnp_file')
 potentials_capnp_file = files('Potentials.capnp')
 potentials_capnp_dir = meson.current_source_dir()
 

@@ -8,9 +8,11 @@ Examples::
 """
 
 import argparse
+import sys
 
 from . import (
     SCHEMA_ID,
+    SchemaPathError,
     __version__,
     cmake_prefix_path,
     get_include,
@@ -49,18 +51,22 @@ def main(argv=None) -> int:
     group.add_argument("--version", action="store_true", help="package version")
     args = parser.parse_args(argv)
 
-    if args.schema_path:
-        print(schema_path())
-    elif args.include:
-        print(get_include())
-    elif args.pkgconfig_path:
-        print(pkgconfig_path())
-    elif args.cmake_prefix_path:
-        print(cmake_prefix_path())
-    elif args.schema_id:
-        print(f"0x{SCHEMA_ID:x}")
-    elif args.version:
-        print(__version__)
+    try:
+        if args.schema_path:
+            print(schema_path())
+        elif args.include:
+            print(get_include())
+        elif args.pkgconfig_path:
+            print(pkgconfig_path())
+        elif args.cmake_prefix_path:
+            print(cmake_prefix_path())
+        elif args.schema_id:
+            print(f"0x{SCHEMA_ID:x}")
+        elif args.version:
+            print(__version__)
+    except SchemaPathError as exc:
+        print(f"potentials-schema: {exc}", file=sys.stderr)
+        return 1
     return 0
 
 

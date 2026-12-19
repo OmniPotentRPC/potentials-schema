@@ -12,13 +12,20 @@ later). `Potentials.capnp` stays in this repository for historical pinned
 consumers. New schema work belongs in rgconf. This entry does not change
 any ordinal in `Potentials.capnp`.
 
-## Unreleased (1.16.0)
+## Unreleased (1.17.0)
 
 - Add `CP2KParams` and the CP2K arms `PotentialSpec.cp2k` @6 and
   `PotentialConfig.cp2k` @17. Typed fields render a default Quickstep deck;
   `inputTemplate` carries a verbatim deck with `@RGPOT_COORD@` and
   `@RGPOT_CELL@` tokens. No existing ordinal changes. The file id stays
   `@0xbd1f89fa17369103`.
+- Refuse a packaged `Potentials.capnp` symlink that resolves outside the
+  package, except the source checkout's link to the repo-root schema.
+  sdists and wheels copy the schema as a regular file. `CP2K` landed after
+  the `v1.16.0` tag; this version records that schema.
+
+## 1.16.0
+
 - Append `CPMDSystemSection.hasCharge` @91, `CPMDParams.hasCharge` @13 and
   `CommonMethodSpec.hasCharge` @12 (`Bool`, default false) so backends can
   distinguish an explicit zero charge from an unset charge. No existing

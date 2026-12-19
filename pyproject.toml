@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "potentials-schema"
-version = "1.16.0"
+version = "1.17.0"
 description = "Canonical Cap'n Proto contract for OmniPotentRPC potential evaluations"
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -31,6 +31,16 @@ potentials-schema = "potentials_schema.__main__:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/potentials_schema"]
+# The checkout stores a symlink at this path. Exclude it and copy the real
+# schema below so the wheel does not depend on the archiver following links.
+exclude = ["src/potentials_schema/Potentials.capnp"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"Potentials.capnp" = "src/potentials_schema/Potentials.capnp"
 
 [tool.hatch.build.targets.sdist]
 include = ["src", "Potentials.capnp", "README.md", "LICENSE"]
+exclude = ["src/potentials_schema/Potentials.capnp"]
+
+[tool.hatch.build.targets.sdist.force-include]
+"Potentials.capnp" = "src/potentials_schema/Potentials.capnp"

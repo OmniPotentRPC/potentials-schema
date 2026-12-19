@@ -1,6 +1,6 @@
 project(
   'potentials-schema',
-  version: '1.16.0',
+  version: '1.17.0',
   meson_version: '>=0.60.0',
   license: 'MIT',
 )
@@ -44,4 +44,21 @@ if not meson.is_subproject()
   )
 
   test('has_charge', has_charge_test)
+
+  python3 = find_program('python3', required: true)
+  test(
+    'python_guards',
+    python3,
+    args: [
+      '-m', 'unittest',
+      'tests.test_schema_path',
+      'tests.test_workflow_pins',
+      'tests.test_version_identity',
+      'tests.test_cmake_schema_guard',
+      'tests.test_sdist_schema',
+    ],
+    env: ['PYTHONPATH=' + meson.project_source_root() / 'src'],
+    workdir: meson.project_source_root(),
+    timeout: 180,
+  )
 endif

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+title: "potentials-schema"
+message: If you use this software, please cite it with the metadata from this file.
+type: software
+abstract: "Canonical Cap'n Proto contract for OmniPotentRPC potential evaluations."
+authors:
+  - family-names: Goswami
+    given-names: Rohit
+    email: rgoswami@ieee.org
+    orcid: "https://orcid.org/0000-0002-2393-8056"
+repository-code: "https://github.com/OmniPotentRPC/potentials-schema"
+license: MIT
+version: "1.16.0"
+date-released: "2026-11-20"

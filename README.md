@@ -82,8 +82,7 @@ capnp compile -o- Potentials.capnp > /dev/null
   of this repo, or the wheel's `find_package` config above. New builds use
   rgconf v0.6.0.
 
-Releases are tagged `vX.Y.Z`; wheels publish to PyPI via OIDC trusted
-publishing and artifacts attach to the GitHub release.
+The [shared guide](https://github.com/stackhands/.github/blob/main/RELEASING.md) describes a release. [CHANGELOG.md](CHANGELOG.md) lists the changes.
 
 ## Native potential configuration
 

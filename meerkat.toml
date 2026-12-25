@@ -1,0 +1,2 @@
+[version]
+files = ["src/potentials_schema/lib/pkgconfig/potentials-schema.pc"]

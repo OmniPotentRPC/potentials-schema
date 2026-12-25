@@ -32,5 +32,8 @@ potentials-schema = "potentials_schema.__main__:main"
 [tool.hatch.build.targets.wheel]
 packages = ["src/potentials_schema"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"Potentials.capnp" = "potentials_schema/Potentials.capnp"
+
 [tool.hatch.build.targets.sdist]
 include = ["src", "Potentials.capnp", "README.md", "LICENSE"]

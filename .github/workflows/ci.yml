@@ -13,7 +13,7 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install capnproto
         run: sudo apt-get update && sudo apt-get install -y capnproto libcapnp-dev meson ninja-build
       - name: Parse schema
@@ -22,3 +22,32 @@ jobs:
         run: |
           meson setup build
           meson test -C build --print-errorlogs
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install pkg-config and CMake
+        run: sudo apt-get update && sudo apt-get install -y pkg-config cmake
+      - name: Install the wheel
+        run: |
+          pipx run build==1.6.1
+          python3 -m venv "$RUNNER_TEMP/env"
+          "$RUNNER_TEMP/env/bin/pip" install dist/*.whl pycapnp
+          echo "$RUNNER_TEMP/env/bin" >> "$GITHUB_PATH"
+      - name: Find the schema as Python, pkg-config and CMake do
+        run: |
+          python -c "import potentials_schema as ps; ps.load().ForceInput.new_message()"
+          test "$(potentials-schema --schema-id)" = "0xbd1f89fa17369103"
+          export PKG_CONFIG_PATH="$(potentials-schema --pkgconfig-path)"
+          test -f "$(pkg-config --variable=schemafile potentials-schema)"
+          mkdir "$RUNNER_TEMP/probe" && cd "$RUNNER_TEMP/probe"
+          cat > CMakeLists.txt <<'END'
+          cmake_minimum_required(VERSION 3.24)
+          project(probe NONE)
+          find_package(potentials-schema CONFIG REQUIRED)
+          if(NOT EXISTS "${POTENTIALS_SCHEMA_FILE}")
+            message(FATAL_ERROR "no file at ${POTENTIALS_SCHEMA_FILE}")
+          endif()
+          END
+          cmake -S . -B build -DCMAKE_PREFIX_PATH="$(potentials-schema --cmake-prefix-path)"
